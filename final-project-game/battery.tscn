@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://75li0q2pq2io"]
+
+[ext_resource type="Script" uid="uid://daueee28dyqof" path="res://battery.gd" id="1_8fmpm"]
+[ext_resource type="Texture2D" uid="uid://bmxldhmdbl3v0" path="res://Pictures/battery.png" id="2_qise7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d0uva"]
+size = Vector2(8, 8)
+
+[node name="Battery" type="Area2D" unique_id=2138831467]
+script = ExtResource("1_8fmpm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=661817533]
+texture = ExtResource("2_qise7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1456257306]
+shape = SubResource("RectangleShape2D_d0uva")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
