@@ -21,10 +21,12 @@ script/source = "extends Sprite2D
 var coins = 0;
 
 func _process(_delta):
+	#Helps with UI to determain ammount if coins/time left or needed to exit
 	var coins_left = max(0, coins_needed-coins);
 	time_label.text = \"Time: \" + str(int(ceil(timer.time_left)))
 	coins_label.text = \"Coins: \" + str(coins) + \"(\" + str(coins_left) + \" more coins to open exit) \" + \" Cost: -\" + str(coins*coin_penalty);
 
+#Stores old position in the memory incase of the next tile being a wall
 	var old_position = position;
 
 	# Movement
@@ -37,27 +39,33 @@ func _process(_delta):
 	if Input.is_action_just_pressed(\"ui_right\"):
 		position.x += 16;
 	
+	#Checks if its a wall
 	if is_wall():
 		position = old_position;
 	
+	#Checks if its a trap
 	if is_trap():
 		get_tree().reload_current_scene();
 		
+	#Increases movement penalty per each coin picked up
 	if position != old_position:
 		change_time(-coins * coin_penalty);
 		
+	#Checks if its standing on an exit
 	check_exit();
 	
+	#Reset of the level if the time has ran out
 	if timer.is_stopped():
 		get_tree().reload_current_scene();
 
+
 func is_wall():
-	var cell = tilemap.local_to_map(position);
-	var tile = tilemap.get_cell_tile_data(cell);
-	return tile.get_custom_data(\"is_wall\");
+	var cell = tilemap.local_to_map(position); #Convert players position from pixels in to grids(columns and rows)
+	var tile = tilemap.get_cell_tile_data(cell); #Gathers information off what kind of tile the player is on at the moment
+	return tile.get_custom_data(\"is_wall\"); 
 
 func is_exit():
-	var cell = tilemap.local_to_map(position);
+	var cell = tilemap.local_to_map(position); 
 	var tile = tilemap.get_cell_tile_data(cell);
 	if tile:
 		return tile.get_custom_data(\"is_exit\");
