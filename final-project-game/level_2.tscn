@@ -152,7 +152,7 @@ theme_override_font_sizes/font_size = 24
 [node name="LevelLabel" type="Label" parent="HUD/TopBar/HBoxCont" unique_id=2110481158]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Level 1"
+text = "Level 2"
 
 [node name="RestartButton" type="Button" parent="HUD/TopBar/HBoxCont" unique_id=46267906]
 layout_mode = 2
